@@ -519,7 +519,7 @@ function show(){
   /* 해설 링크 */
   const links=el("div","lhrow");
   links.style.marginTop="10px";
-  const sl=el("button","lnk",rec?"해설 접기":"해설 보기");
+  const sl=el("button","lnk","해설 보기");
   sl.id="solLnk";
   sl.style.marginLeft="0";
   sl.onclick=()=>toggleSol();
@@ -559,7 +559,7 @@ function show(){
              el("div","warn","⏱ "+TIP[lv]+" 이 유형, 수능에서 계속 나옵니다. 오늘 확실히 잡고 가세요!"));
 
   out.replaceChildren(card,sol);
-  if(rec&&reveal)toggleSol(true,true);
+  toggleSol(!!(rec&&reveal),true);
   reveal=false;
 }
 
