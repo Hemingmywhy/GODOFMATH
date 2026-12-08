@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#f6f5f1">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#171716">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GODOFMATH">
+<meta name="description" content="수능 기출 유형으로 만든 미적분Ⅰ 단계별 문제집 32문제. 타이머, 정답 체크, 오답 기록, 정답률 표시.">
 <title>수능 수학 미적분Ⅰ 단계별 문제집</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6a64;--ac:#c2410c;--acbg:#fff1e8;--bd:#e2e0d8;--ok:#15803d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#232321;--tx:#eeeeea;--mu:#a3a29a;--ac:#fb923c;--acbg:#33241a;--bd:#3a3a36;--ok:#4ade80;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171716;--card:#232321;--tx:#eeeeea;--mu:#a3a29a;--ac:#fb923c;--acbg:#33241a;--bd:#3a3a36;--ok:#4ade80;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6a64;--ac:#c2410c;--acbg:#fff1e8;--bd:#e2e0d8;--ok:#15803d;--no:#dc2626;--sel:rgba(194,65,12,.07);--okbg:rgba(21,128,61,.09);--nobg:rgba(220,38,38,.09)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#232321;--tx:#eeeeea;--mu:#a3a29a;--ac:#fb923c;--acbg:#33241a;--bd:#3a3a36;--ok:#4ade80;--no:#f87171;--sel:rgba(251,146,60,.13);--okbg:rgba(74,222,128,.13);--nobg:rgba(248,113,113,.13);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171716;--card:#232321;--tx:#eeeeea;--mu:#a3a29a;--ac:#fb923c;--acbg:#33241a;--bd:#3a3a36;--ok:#4ade80;--no:#f87171;--sel:rgba(251,146,60,.13);--okbg:rgba(74,222,128,.13);--nobg:rgba(248,113,113,.13);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.7}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.7;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:22px;margin:8px 0 4px}
 .sub{color:var(--mu);font-size:14px;margin:0 0 16px}
@@ -18,9 +23,12 @@ h1{font-size:22px;margin:8px 0 4px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer;font-family:inherit}
 .chip[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip.sm{font-size:13px;padding:6px 12px}
 .nav{display:flex;gap:8px;margin-top:14px}
 button.sec{padding:10px 14px;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 button.sec:disabled{opacity:.4}
+button.prim{background:var(--ac);color:#fff}
+.qh{display:flex;flex-wrap:wrap;align-items:center}
 .tag{display:inline-block;font-size:12px;background:var(--acbg);color:var(--ac);border-radius:6px;padding:2px 8px;margin-right:6px}
 .q{font-size:17px;white-space:pre-wrap;margin:10px 0}
 .ch{margin:4px 0}
@@ -29,13 +37,89 @@ button.sec:disabled{opacity:.4}
 .ans{font-size:18px;font-weight:700;color:var(--ok)}
 .warn{background:var(--acbg);border-radius:10px;padding:10px 12px;margin:10px 0}
 .hide{display:none}
+
+/* --- 안내문 --- */
+.guide{font-size:13px;color:var(--mu);margin:12px 0 0;padding:10px 12px;background:var(--acbg);border-radius:10px}
+
+/* --- 정답률 패널 --- */
+.stats{border-top:1px solid var(--bd);margin-top:14px;padding-top:12px}
+.stTop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.k{color:var(--mu);font-size:13px;display:block}
+.big{font-size:28px;font-weight:800;color:var(--ac);line-height:1.2;font-variant-numeric:tabular-nums}
+.stCnt{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums;margin:2px 0 8px}
+.bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--bd);margin:10px 0 4px}
+.bar i{display:block;height:100%}
+.bar .ok{background:var(--ok)}
+.bar .no{background:var(--no)}
+.lvrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);margin:6px 0}
+.lvrow .nm{flex:0 0 auto;min-width:48px;color:var(--tx)}
+.mini{flex:1 1 auto;min-width:40px;height:5px;border-radius:999px;background:var(--bd);overflow:hidden;display:flex}
+.mini i{display:block;height:100%}
+.lvrow .pc{flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+.stFoot{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.lnk{margin-left:auto;background:none;border:none;color:var(--mu);font-size:12.5px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:4px}
+
+/* --- 타이머 --- */
+.tbar{display:flex;align-items:center;gap:8px;margin:12px 0 2px;flex-wrap:wrap}
+.tm{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px;min-width:74px}
+.tlabel{font-size:12px;color:var(--mu)}
+.tbtn{border:1px solid var(--bd);background:transparent;color:var(--mu);border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.tbtn:hover{border-color:var(--ac);color:var(--ac)}
+.rec{margin-left:auto;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+
+/* --- 선택지 --- */
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;background:var(--card);font-size:16px;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.opt:hover{border-color:var(--ac)}
+.opt.sel{border-color:var(--ac);background:var(--sel)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt .mk{margin-left:auto;font-weight:700;font-size:15px;display:none}
+.opt.ok .mk{display:block;color:var(--ok)}
+.opt.no .mk{display:block;color:var(--no)}
+.opt.lock{cursor:default}
+.opt.lock:hover{border-color:var(--bd)}
+.opt.ok.lock:hover{border-color:var(--ok)}
+.opt.no.lock:hover{border-color:var(--no)}
+
+/* --- 단답 입력 --- */
+.sa{display:flex;gap:8px;margin:8px 0}
+.sa input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:16px;font-family:inherit}
+.sa input:focus{outline:2px solid var(--ac);outline-offset:-1px}
+
+/* --- 채점 결과 --- */
+.verdict{margin:12px 0 4px;padding:11px 13px;border-radius:10px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.verdict.ok{background:var(--okbg);color:var(--ok)}
+.verdict.no{background:var(--nobg);color:var(--no)}
+.verdict .t{font-weight:500;color:var(--mu);font-size:13px;font-variant-numeric:tabular-nums}
+.hint{font-size:12.5px;color:var(--no);margin:2px 0 0;min-height:0}
+.lhrow{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.lhrow .lbl{font-size:13px;font-weight:700;color:var(--ac)}
+.lhrow .lnk{margin-left:auto;margin-right:0}
+@media(max-width:360px){.tag{font-size:11px;padding:2px 6px}.tm{font-size:20px}}
 </style>
 </head>
 <body>
 <main>
 <h1>미적분Ⅰ 단계별 문제집</h1>
-<p class="sub">수능 기출 유형을 바탕으로 직접 만든 문제입니다. 난이도를 고르고 한 문제씩 풀어 보세요.</p>
-<div class="card"><div class="row" id="lv"></div></div>
+<p class="sub">수능 기출 유형을 따라 만든 미적분Ⅰ <b>32문제</b>를 1~4단계로 나눴습니다. 문제를 열면 타이머가 자동으로 시작되고, 정답을 확인하면 맞힘·틀림이 기록되어 <b>전체·난이도별 정답률</b>과 <b>오답만 다시 풀기</b>에 바로 반영됩니다. 기록은 이 기기의 브라우저에만 저장돼요.</p>
+
+<div class="card" id="panel">
+  <div class="row" id="lv"></div>
+  <div class="guide">① 단계를 고르고 ② 답을 선택한 뒤 <b>정답 확인</b> → 채점과 해설이 바로 열립니다. 틀린 문제는 아래 <b>오답만 다시 풀기</b>로 모아 볼 수 있어요.</div>
+  <div class="stats">
+    <div class="stTop">
+      <div><span class="k">전체 정답률</span><span class="big" id="acc">–</span></div>
+    </div>
+    <div class="bar" id="bar"><i class="ok" style="width:0"></i><i class="no" style="width:0"></i></div>
+    <div class="stCnt" id="cnt"></div>
+    <div id="perLv"></div>
+    <div class="stFoot">
+      <button class="chip sm" id="filter" aria-pressed="false">오답만 다시 풀기</button>
+      <button class="lnk" id="clear">기록 지우기</button>
+    </div>
+  </div>
+</div>
+
 <div id="out"></div>
 <p class="sub" style="margin-top:24px">※ 실제 기출문항 원문이 아닌, 기출 출제 패턴을 따라 새로 만든 문제입니다. 풀이는 강의식 해설 스타일입니다.</p>
 </main>
@@ -126,33 +210,412 @@ const X=[
 ]
 ];
 X.forEach((a,i)=>B[i].push(...a));
-let lv=0,qi=0;
+
+/* ===== 신규 16문제 (2026-12 추가) ===== */
+const Y=[
+[
+{u:"함수의 극한",t:"무리식의 극한 (3점 유형)",p:"lim(x→0) (√(x+4) − 2)/x 의 값은?",c:["① 1/4","② 1/2","③ 1","④ 2","⑤ 4"],a:"① 1/4",
+ r:"루트가 보이고 0/0 꼴이면 '분자 유리화'가 정답 루틴이에요. 분모가 0으로 가는데 분자에 루트가 있으면 거의 다 이 유형입니다.",
+ s:[["0/0 확인","x=0을 넣으면 분자 √4−2=0, 분모 0. 부정형이에요."],["유리화","분자·분모에 (√(x+4)+2)를 곱하면 분자는 (x+4)−4=x, 분모는 x(√(x+4)+2)."],["약분 후 대입","x를 약분하면 1/(√(x+4)+2). x=0을 넣으면 1/4. 정답은 ①."]],
+ tr:"유리화할 때 분모에 곱한 식을 분자에도 똑같이 곱해야 해요. 한쪽만 곱해 식이 망가지는 경우가 많습니다.",sm:"루트 + 0/0 꼴 = 분자 유리화 → 약분."},
+{u:"미분계수",t:"미분계수의 정의 (3점 유형)",p:"함수 f(x) = x² − 3x + 1 에 대하여 lim(h→0) {f(2+h) − f(2)}/h 의 값은?",c:["① −1","② 0","③ 1","④ 2","⑤ 3"],a:"③ 1",
+ r:"이 극한의 모양 자체가 'x=2에서의 미분계수' 정의예요. 계산으로 밀어도 되지만, 정의를 알아보면 3초에 끝납니다.",
+ s:[["정의와 비교","f′(a) = lim(h→0){f(a+h)−f(a)}/h. 주어진 식은 a=2인 그대로의 모양이에요."],["도함수로 계산","f′(x)=2x−3 이므로 f′(2)=4−3=1. 정답은 ③."]],
+ tr:"식을 전개해 h로 나누는 풀이도 맞지만 시간이 두 배. 정의를 알아보는 게 3점 문제의 정답 전략입니다.",sm:"{f(a+h)−f(a)}/h 의 극한 = f′(a)."},
+{u:"정적분",t:"다항함수의 정적분 (3점 유형)",p:"정적분 ∫₀² (3x² − 2x + 1) dx 의 값은?",c:["① 5","② 6","③ 7","④ 8","⑤ 9"],a:"② 6",
+ r:"다항식 정적분은 '부정적분 → 위끝 대입 − 아래끝 대입' 두 단계뿐이에요. 계산 실수만 조심하면 주는 문제입니다.",
+ s:[["부정적분","3x²−2x+1 의 부정적분은 x³−x²+x."],["위끝·아래끝","x=2일 때 8−4+2=6, x=0일 때 0. 차이는 6. 정답은 ②."]],
+ tr:"위끝 대입값에서 아래끝 대입값을 빼는 순서를 바꾸면 부호가 반대로 나옵니다.",sm:"정적분 = F(위끝) − F(아래끝)."},
+{u:"함수의 연속",t:"불연속점 메우기 (3점 유형)",p:"함수 f(x) = (x² − 1)/(x − 1) (x ≠ 1), f(1) = a 가 x = 1에서 연속이 되도록 하는 상수 a의 값은?",c:["① 0","② 1","③ 2","④ 3","⑤ 4"],a:"③ 2",
+ r:"'연속이 되도록'은 '구멍을 메워라'는 뜻이에요. 극한값을 구해서 함숫값으로 쓰면 끝.",
+ s:[["약분","x≠1이므로 (x²−1)/(x−1) = x+1."],["극한값","x→1일 때 x+1 → 2. 그래서 lim f(x)=2."],["결론","연속이려면 f(1)=2, 즉 a=2. 정답은 ③."]],
+ tr:"x=1을 대입해 0/0이 나온다고 '극한이 없다'고 쓰는 실수. x≠1에서 약분이 가능하다는 게 핵심입니다.",sm:"연속 = 극한값으로 함숫값을 채운다."}
+],
+[
+{u:"미분계수의 활용",t:"접선이 y축과 만나는 점 (3점 후반)",p:"곡선 y = x³ − 3x + 2 위의 점 (2, 4)에서의 접선이 y축과 만나는 점의 y좌표는?",c:["① −14","② −12","③ −9","④ 0","⑤ 9"],a:"① −14",
+ r:"접점이 곡선 위에 있는지 먼저 확인하고, 기울기 → 접선의 식 → 축과의 교점 순서로 갑니다.",
+ s:[["접점 확인","f(2)=8−6+2=4 이므로 (2,4)는 곡선 위의 점. 접점이 바로 주어졌어요."],["기울기","f′(x)=3x²−3, f′(2)=12−3=9."],["접선의 식","y−4=9(x−2) → y=9x−14. x=0일 때 y=−14. 정답은 ①."]],
+ tr:"접선의 y절편을 접점의 y좌표(4)로 착각하는 실수. 식을 끝까지 세워야 합니다.",sm:"접선: y − f(a) = f′(a)(x − a)."},
+{u:"도함수의 활용",t:"극댓값과 극솟값의 차 (3점 후반)",p:"함수 f(x) = 2x³ − 3x² − 12x + 5 의 극댓값과 극솟값의 차는?",c:["① 15","② 21","③ 27","④ 33","⑤ 39"],a:"③ 27",
+ r:"극값 문제는 도함수의 근 → 부호 변화 확인 → 함숫값 계산, 이 순서가 전부예요.",
+ s:[["도함수","f′(x)=6x²−6x−12=6(x−2)(x+1)."],["극값 위치","x=−1에서 +→− 이므로 극대, x=2에서 −→+ 이므로 극소."],["값","f(−1)=−2−3+12+5=12, f(2)=16−12−24+5=−15."],["차","12−(−15)=27. 정답은 ③."]],
+ tr:"f′=0인 점만 찾고 부호 변화를 확인하지 않으면 극값이 아닌 점을 답으로 쓰게 됩니다.",sm:"극값은 f′의 부호가 바뀌는 곳."},
+{u:"정적분의 활용",t:"포물선과 직선 사이의 넓이 (3점 후반)",p:"곡선 y = x² 과 직선 y = 2x 로 둘러싸인 부분의 넓이는?",c:["① 1/3","② 2/3","③ 1","④ 4/3","⑤ 2"],a:"④ 4/3",
+ r:"둘러싸인 넓이는 교점을 먼저 구하고, 그 구간에서 어느 쪽이 위인지 정한 뒤 적분합니다.",
+ s:[["교점","x²=2x → x(x−2)=0 이므로 x=0, 2."],["위아래","0<x<2 에서 2x > x² 이므로 위는 직선."],["적분","∫₀²(2x−x²)dx = 4 − 8/3 = 4/3. 정답은 ④."]],
+ tr:"공식 (β−α)³/6 은 이차항의 계수가 1일 때만 그대로 쓸 수 있어요. 계수가 다르면 반드시 앞에 계수를 곱해야 합니다.",sm:"넓이 = ∫(위 − 아래)dx, 교점부터."},
+{u:"도함수의 활용",t:"닫힌구간에서의 최대·최소 (3점 후반)",p:"함수 f(x) = x³ − 3x² + 1 의 0 ≤ x ≤ 3 에서의 최댓값과 최솟값의 차는?",c:["① 2","② 3","③ 4","④ 5","⑤ 6"],a:"③ 4",
+ r:"닫힌구간 최대·최소는 후보가 두 종류예요. 구간 안의 극값 후보 + 양 끝점. 세 개를 다 계산합니다.",
+ s:[["도함수","f′(x)=3x²−6x=3x(x−2)."],["후보","구간 안의 f′=0 은 x=0, 2. 여기에 오른쪽 끝 x=3도 후보."],["값 비교","f(0)=1, f(2)=8−12+1=−3, f(3)=27−27+1=1."],["결론","최댓값 1, 최솟값 −3, 차는 4. 정답은 ③."]],
+ tr:"닫힌구간인데 끝점을 빼고 극값만 비교하는 실수. 끝점이 최댓값인 경우가 실제로 많습니다.",sm:"닫힌구간 최대·최소 = 극값 후보 + 양 끝점."}
+],
+[
+{u:"정적분과 미분",t:"적분으로 정의된 함수의 최솟값 (4점 유형)",p:"함수 g(x) = ∫₀ˣ (t² − t) dt 의 최솟값은?",c:["① −1/3","② −1/4","③ −1/6","④ −1/12","⑤ 0"],a:"③ −1/6",
+ r:"적분으로 정의된 함수는 미분해서 피적분함수로 돌아갑니다. 최솟값은 g′의 부호가 −에서 +로 바뀌는 곳에서 생겨요.",
+ s:[["미분","g′(x)=x²−x=x(x−1)."],["증감","x=0에서 +→− (극대), x=1에서 −→+ (극소). 그래서 최솟값은 x=1에서."],["계산","g(1)=∫₀¹(t²−t)dt = 1/3−1/2 = −1/6. 정답은 ③."],["확인","x→±∞ 에서 g→+∞ 이므로 극솟값이 곧 최솟값."]],
+ tr:"g(0)=0을 최솟값으로 착각하기 쉬워요. g′의 부호를 보면 x=0은 오히려 극댓값입니다.",sm:"g′ = 피적분함수. 부호 변화로 극값을 찾는다."},
+{u:"정적분의 활용",t:"x축과 만나는 곡선의 넓이 (4점 유형)",p:"곡선 y = x³ − x 와 x축 및 두 직선 x = 0, x = 2 로 둘러싸인 부분의 넓이는?",c:["① 1","② 3/2","③ 2","④ 5/2","⑤ 3"],a:"④ 5/2",
+ r:"넓이는 '절댓값의 적분'이에요. 곡선이 x축을 뚫고 지나가면 그 점에서 구간을 끊어야 합니다.",
+ s:[["교점","x³−x = x(x−1)(x+1). 0≤x≤2 안에서는 x=0, 1."],["부호","0<x<1에서 곡선이 x축 아래, 1<x<2에서 위. 구간을 나눠야 해요."],["계산","∫₀¹(x−x³)dx=1/2−1/4=1/4, ∫₁²(x³−x)dx=(4−2)−(1/4−1/2)=9/4."],["합","1/4+9/4=5/2. 정답은 ④."]],
+ tr:"그냥 ∫₀²(x³−x)dx 를 계산하면 2−2=0. 넓이는 0이 될 수 없죠. 부호가 바뀌는 점에서 끊는 게 핵심입니다.",sm:"넓이 = |f|의 적분 = 부호가 바뀌는 점에서 끊어 더한다."},
+{u:"미분가능성",t:"연속과 미분가능 (4점 유형)",p:"함수 f(x) = { x² + ax + b (x < 1), x³ (x ≥ 1) } 이 x = 1에서 미분가능할 때, ab의 값은?",c:["① −2","② −1","③ 0","④ 1","⑤ 2"],a:"② −1",
+ r:"미분가능은 두 조건의 묶음이에요. 먼저 연속, 그다음 좌·우 미분계수가 같을 것. 이 순서를 지키면 미지수가 차례로 풀립니다.",
+ s:[["연속 조건","미분가능하면 연속. 좌극한 1+a+b, 함숫값 1. 그래서 a+b=0."],["미분계수 조건","좌미분계수는 2x+a의 x=1 값 2+a, 우미분계수는 3x²의 x=1 값 3. 2+a=3 이므로 a=1."],["정리","a=1, b=−1 이므로 ab=−1. 정답은 ②."]],
+ tr:"연속 조건을 건너뛰고 미분계수만 맞추면 b를 구할 수 없어요. 두 조건을 순서대로 쓰는 게 정석입니다.",sm:"미분가능 ⇒ 연속, 그리고 좌·우 미분계수가 같다."},
+{u:"도함수의 활용",t:"사차함수의 극값 (4점 유형)",p:"함수 f(x) = x⁴ − 4x³ + 4x² 의 극댓값은?",c:["① 0","② 1","③ 2","④ 3","⑤ 4"],a:"② 1",
+ r:"사차함수는 극값이 세 곳까지 생겨요. 어디가 극대인지 부호 변화로 정확히 판정해야 합니다.",
+ s:[["도함수","f′(x)=4x³−12x²+8x=4x(x−1)(x−2)."],["부호","x=0: −→+ (극소), x=1: +→− (극대), x=2: −→+ (극소)."],["값","f(1)=1−4+4=1. 정답은 ②."]],
+ tr:"극값이 세 개인 사차함수에서 '극댓값'은 가운데 하나뿐. 극솟값 0을 답으로 쓰지 마세요.",sm:"사차함수는 극값이 최대 3개 (극대 1, 극소 2)."}
+],
+[
+{u:"도함수의 활용",t:"사차방정식의 실근 개수 (준킬러)",p:"x에 대한 방정식 x⁴ − 4x³ + 4x² − k = 0 이 서로 다른 세 실근을 갖도록 하는 실수 k의 값을 구하시오.",c:[],a:"1",
+ r:"실근 개수는 그래프와 수평선의 교점 개수. 사차함수는 극값이 세 곳이라 '접하는 순간'이 두 종류 나옵니다. 어느 쪽이 답인지 반드시 세어 봐야 해요.",
+ s:[["그래프 분리","f(x)=x⁴−4x³+4x² = x²(x−2)² 로 두면 f(x)=k 의 교점 문제."],["극값","f′(x)=4x(x−1)(x−2). f(0)=0 극소, f(1)=1 극대, f(2)=0 극소."],["교점 3개 조건","k=0이면 x=0, 2 두 곳뿐. k=1이면 극댓값에 접하면서 x=1과 바깥의 서로 다른 두 점 → 세 실근."],["확인","x⁴−4x³+4x²−1 = (x−1)²(x²−2x−1). 근은 1−√2, 1, 1+√2 로 정확히 3개."]],
+ tr:"k=0도 '접하는 순간'이라 3개라고 착각하기 쉬워요. k=0은 접점이 두 곳이라 서로 다른 근이 2개입니다.",sm:"사차 = 수평선이 극값에 닿을 때 근이 줄어든다. 어느 극값인지 세어 보라."},
+{u:"도함수의 활용",t:"극값 조건으로 함수 정하기 (준킬러)",p:"최고차항의 계수가 1인 삼차함수 f(x)가 x = 2에서 극솟값 0을 갖고 f(0) = 4일 때, f(3)의 값을 구하시오.",c:[],a:"4",
+ r:"'x=2에서 극솟값 0'은 정보가 두 개예요. f(2)=0 이고 f′(2)=0. 그러면 (x−2)²이 인수로 나옵니다.",
+ s:[["인수 설정","x=2에서 극값을 가지므로 f′(2)=0. 최고차항 계수가 1인 삼차함수라면 f(x)=(x−2)²(x−a)."],["a 결정","f(0)=(−2)²(−a)=−4a=4 이므로 a=−1. 즉 f(x)=(x−2)²(x+1)."],["f(3)","f(3)=1²·4=4."]],
+ tr:"'극솟값 0'을 f(2)=0 하나로만 쓰고 f′(2)=0을 놓치면 a가 정해지지 않습니다. 중근 인수가 핵심.",sm:"극값 조건 한 번 = 접한다 = 중근 인수 하나."},
+{u:"정적분",t:"정적분 값이 0이 되는 상한 (준킬러)",p:"a > 0 인 실수 a에 대하여 ∫₀ᵃ (x² − 4) dx = 0 일 때, a²의 값을 구하시오.",c:[],a:"12",
+ r:"적분 구간에 미지수가 들어 있으면 '일단 계산하고 방정식'이 순서예요. 계산 후 정리하면 깔끔한 방정식이 나옵니다.",
+ s:[["계산","∫₀ᵃ(x²−4)dx = a³/3 − 4a."],["방정식","a³/3 − 4a = 0 → a(a²/3 − 4)=0."],["조건 적용","a>0 이므로 a≠0. 따라서 a²=12. (a=2√3)"],["확인","a²−12=0 의 양의 근이 2√3, 제곱하면 12."]],
+ tr:"a=0도 방정식의 근이지만 a>0 조건에서 버려야 해요. 조건을 안 읽어 오답이 되는 대표 유형입니다.",sm:"적분 상한이 미지수 → 계산 후 방정식, 정의역 조건으로 거르기."},
+{u:"미분가능성",t:"절댓값 함수의 미분가능성 (준킬러)",p:"함수 f(x) = |x² − 4x + 3| 이 미분가능하지 않은 모든 x의 값의 합을 구하시오.",c:[],a:"4",
+ r:"|g(x)| 꼴은 g(x)=0 인 점에서 꺾입니다. 단, 그 점에서 g′(x)≠0 이어야 꺾이는 거예요. g′(x)=0이면 매끄럽게 지나갑니다.",
+ s:[["절댓값 풀기","x²−4x+3=(x−1)(x−3). 1<x<3 에서는 음수라 부호가 뒤집혀요."],["미분가능성","x=1, 3에서 g(x)=0 이고 g′(x)=2x−4 는 각각 −2, 2 로 0이 아님. 두 점 모두 뾰족."],["합","1+3=4."]],
+ tr:"|x²| 처럼 g′(x)=0 인 점은 꺾이지 않아 미분가능해요. '근이면 무조건 불가'가 아닙니다.",sm:"|g|는 g=0 이고 g′≠0 인 점에서만 미분불가."}
+]
+];
+Y.forEach((a,i)=>B[i].push(...a));
+
+/* ===== 저장소 ===== */
+const KEY="godofmath.v1";
+let store={rec:{}};
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&typeof p==="object"&&p.rec)store=p}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+
+/* ===== 상태 ===== */
 const out=document.getElementById("out");
 const box=document.getElementById("lv");
+const fbtn=document.getElementById("filter");
+let lv=0,qi=0,onlyWrong=false,curKey="",reveal=false;
+let list=[];
+const picks={};        /* key -> 선택한 번호 (메모리) */
+const sess={};         /* key -> 타이머 상태 */
+
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-LV.forEach((n,i)=>{const b=el("button","chip",n);b.setAttribute("aria-pressed",i===0);b.onclick=()=>{lv=i;qi=0;[...box.children].forEach((x,j)=>x.setAttribute("aria-pressed",j===i));show()};box.appendChild(b)});
-function show(){
-  const d=B[lv][qi];
-  const card=el("div","card");
-  const h=el("div");
-  h.append(el("span","tag",LV[lv]),el("span","tag",(qi+1)+"/"+B[lv].length),el("span","tag",d.u),el("span","tag",d.t));
-  card.append(h,el("div","q",d.p));
-  d.c.forEach(c=>card.append(el("div","ch",c)));
-  const nav=el("div","nav");
-  const prev=el("button","sec","이전 문제"),next=el("button","sec","다음 문제"),btn=el("button","sec","정답 및 1타 풀이 보기");
-  prev.disabled=qi===0;next.disabled=qi===B[lv].length-1;
-  prev.onclick=()=>{qi--;show()};next.onclick=()=>{qi++;show()};
-  nav.append(prev,btn,next);card.append(nav);
-  const sol=el("div","card hide");
-  btn.onclick=()=>{sol.classList.remove("hide");sol.scrollIntoView({behavior:"smooth"})};
-  const OP=["자, 이건 그냥 주는 문제예요. 여기서 시간 쓰면 뒤가 무너집니다. 1분 안에 끝내는 걸 목표로 갑니다!","자, 이 문제 보세요. 3점이라고 방심하는 순간 틀려요. 2분 안에, 깔끔하게 갑니다.","자, 이제 4점입니다. 여기서부터 등급이 갈려요. 4~5분 안에 푸는 연습을 합시다.","자, 오늘의 하이라이트! 처음 보면 어려워 보이는데, 구조는 평가원이 매년 쓰는 그 틀이에요. 막히면 과감히 넘기는 용기도 실력입니다."];
+const CIR="①②③④⑤";
+function correctIdx(d){return CIR.indexOf(String(d.a||"").charAt(0))}
+
+/* ===== 숫자 비교 (단답형) ===== */
+function normVal(v){
+  let s=String(v).trim().replace(/[\s,]/g,"").replace(/[−–—]/g,"-").replace(/원|개|이다|입니다/g,"");
+  s=s.replace(/[０-９／．]/g,c=>({"／":"/","．":"."}[c]||String.fromCharCode(c.charCodeAt(0)-65248)));
+  const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m&&Number(m[2])!==0)return Number(m[1])/Number(m[2]);
+  if(/^-?\d+(?:\.\d+)?$/.test(s))return Number(s);
+  return s;
+}
+function sameAns(given,right){
+  const g=normVal(given),r=normVal(right);
+  if(typeof g==="number"&&typeof r==="number")return Math.abs(g-r)<1e-9;
+  return String(g)===String(r);
+}
+
+/* ===== 타이머 ===== */
+function S(k){return sess[k]||(sess[k]={ms:0,run:false,mark:0})}
+function elapsed(s){return s.ms+(s.run?Date.now()-s.mark:0)}
+function tPause(k){const s=S(k);if(s.run){s.ms+=Date.now()-s.mark;s.run=false}}
+function tPlay(k){const s=S(k);if(!s.run){s.mark=Date.now();s.run=true}}
+function tReset(k){const s=S(k);s.ms=0;s.mark=Date.now();s.run=true}
+function fmt(ms){const t=Math.max(0,Math.floor(ms/1000));return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+setInterval(()=>{
+  const e=document.getElementById("tm");
+  if(e&&curKey&&!store.rec[curKey])e.textContent=fmt(elapsed(S(curKey)));
+},200);
+let wasRunning=false;
+document.addEventListener("visibilitychange",()=>{
+  if(!curKey||store.rec[curKey])return;
+  if(document.hidden){wasRunning=S(curKey).run;tPause(curKey)}
+  else if(wasRunning){tPlay(curKey)}
+});
+
+/* ===== 통계 ===== */
+function statsAll(){
+  let solved=0,ok=0,total=0;
+  const per=B.map(()=>({ok:0,no:0,t:0}));
+  B.forEach((arr,i)=>{
+    per[i].t=arr.length;total+=arr.length;
+    arr.forEach((_,j)=>{
+      const r=store.rec[i+"-"+j];
+      if(!r)return;
+      solved++;
+      if(r.ok){ok++;per[i].ok++}else per[i].no++;
+    });
+  });
+  return {solved,ok,no:solved-ok,total,per};
+}
+function renderPanel(){
+  [...box.children].forEach((x,j)=>x.setAttribute("aria-pressed",j===lv));
+  fbtn.setAttribute("aria-pressed",onlyWrong);
+  const s=statsAll();
+  document.getElementById("acc").textContent=s.solved?Math.round(s.ok/s.solved*100)+"%":"–";
+  document.getElementById("cnt").textContent="푼 문제 "+s.solved+" · 맞힘 "+s.ok+" · 틀림 "+s.no+" · 남음 "+(s.total-s.solved);
+  const bar=document.getElementById("bar");
+  bar.children[0].style.width=(s.ok/s.total*100)+"%";
+  bar.children[1].style.width=(s.no/s.total*100)+"%";
+  const host=document.getElementById("perLv");
+  host.replaceChildren();
+  s.per.forEach((p,i)=>{
+    const row=el("div","lvrow");
+    row.append(el("span","nm",LV[i].split(" · ")[0]));
+    const mini=el("div","mini");
+    const a=el("i");a.style.background="var(--ok)";a.style.width=(p.ok/p.t*100)+"%";
+    const b=el("i");b.style.background="var(--no)";b.style.width=(p.no/p.t*100)+"%";
+    mini.append(a,b);row.append(mini);
+    const done=p.ok+p.no;
+    row.append(el("span","pc",done?done+"/"+p.t+" · "+Math.round(p.ok/done*100)+"%":"0/"+p.t));
+    row.title=LV[i]+" · "+p.t+"문제";
+    host.append(row);
+  });
+}
+
+/* ===== 목록 ===== */
+function computeList(){
+  const all=B[lv].map((_,j)=>j);
+  if(!onlyWrong)return all;
+  return all.filter(j=>{const r=store.rec[lv+"-"+j];return r&&!r.ok});
+}
+function refreshList(keep){
+  list=computeList();
+  if(keep!=null&&!list.includes(keep))list=[keep,...list].sort((a,b)=>a-b);
+  if(!list.length){qi=0;return}
+  if(!list.includes(qi))qi=list[0];
+}
+
+/* ===== 렌더 ===== */
+const OP=["자, 이건 그냥 주는 문제예요. 여기서 시간 쓰면 뒤가 무너집니다. 1분 안에 끝내는 걸 목표로 갑니다!","자, 이 문제 보세요. 3점이라고 방심하는 순간 틀려요. 2분 안에, 깔끔하게 갑니다.","자, 이제 4점입니다. 여기서부터 등급이 갈려요. 4~5분 안에 푸는 연습을 합시다.","자, 오늘의 하이라이트! 처음 보면 어려워 보이는데, 구조는 평가원이 매년 쓰는 그 틀이에요. 막히면 과감히 넘기는 용기도 실력입니다."];
 const CN=["먼저! ","그다음 두 번째! ","세 번째, 여기가 포인트예요! ","네 번째! ","다섯 번째! "];
 const TIP=["시간 배분: 1분 컷. 암산으로 가능하면 식을 길게 쓰지 마세요.","시간 배분: 2분 안팎. 풀이 첫 줄에서 방향이 안 서면 바로 개념으로 돌아가세요.","시간 배분: 4~5분. 그림이나 증감표를 꼭 그려서 푸세요. 머리로만 하면 틀립니다.","시간 배분: 7~10분. 5분 넘게 막히면 일단 넘기고, 시간 남을 때 돌아오세요."];
-sol.append(el("div","ans","정답: "+d.a),el("div","warn","🎙 "+OP[lv]),el("div","warn","🔍 문제 읽는 법: "+d.r));
-  d.s.forEach((s,i)=>{const st=el("div","step");st.append(el("b",null,(i+1)+". "+s[0]),el("span",null,(i===d.s.length-1&&i>0?"마지막! ":CN[i]||"")+s[1]));sol.append(st)});
-  sol.append(el("div","warn","⚠️ 여기서 다들 틀려요: "+d.tr),el("div","warn","📌 칠판 한 줄 정리: "+d.sm),el("div","warn","⏱ "+TIP[lv]+" 이 유형, 수능에서 계속 나옵니다. 오늘 확실히 잡고 가세요!"));
-  out.replaceChildren(card,sol);
+
+function emptyCard(){
+  const c=el("div","card");
+  c.append(el("p","q",onlyWrong?"이 단계에는 다시 풀 오답이 없어요. 잘하고 있어요 👍":"이 단계에는 아직 문제가 없습니다."));
+  const b=el("button","sec","전체 문제 보기");
+  b.onclick=()=>{onlyWrong=false;qi=0;refreshList();show()};
+  c.append(b);
+  return c;
 }
+
+function show(){
+  renderPanel();
+  if(!list.length){out.replaceChildren(emptyCard());return}
+  if(!list.includes(qi))qi=list[0];
+  const d=B[lv][qi],key=lv+"-"+qi;
+  curKey=key;
+  const rec=store.rec[key];
+  const pos=list.indexOf(qi)+1;
+
+  const card=el("div","card");
+  const h=el("div","qh");
+  h.append(el("span","tag",LV[lv]),el("span","tag",pos+"/"+list.length),el("span","tag",d.u),el("span","tag",d.t));
+  card.append(h);
+
+  /* 타이머 */
+  const trow=el("div","tbar");
+  const tm=el("span","tm",rec?fmt(rec.ms):fmt(elapsed(S(key))));
+  tm.id="tm";
+  trow.append(tm);
+  if(rec){
+    trow.append(el("span","tlabel","기록"));
+    const r=el("span","rec",rec.ok?"맞힘":"틀림");
+    r.style.color=rec.ok?"var(--ok)":"var(--no)";
+    trow.append(r);
+  }else{
+    const pb=el("button","tbtn",S(key).run?"일시정지":"계속");
+    const rb=el("button","tbtn","초기화");
+    pb.onclick=()=>{
+      if(S(key).run){tPause(key);pb.textContent="계속"}
+      else{tPlay(key);pb.textContent="일시정지"}
+      tm.textContent=fmt(elapsed(S(key)));
+    };
+    rb.onclick=()=>{tReset(key);pb.textContent="일시정지";tm.textContent="00:00"};
+    trow.append(pb,rb);
+    if(!S(key).run&&S(key).ms===0&&S(key).mark===0)tPlay(key);
+  }
+  card.append(trow);
+
+  card.append(el("div","q",d.p));
+
+  /* 선택지 / 단답 */
+  const opts=[];
+  let selIdx=rec?(typeof rec.pick==="number"?rec.pick:null):(picks[key]!=null?picks[key]:null);
+  function paint(){
+    opts.forEach((o,i)=>{
+      o.classList.toggle("sel",selIdx===i&&!rec);
+      if(rec){
+        const ci=correctIdx(d);
+        o.classList.toggle("ok",i===ci);
+        o.classList.toggle("no",i===rec.pick&&!rec.ok&&i!==ci);
+      }
+    });
+  }
+  if(d.c.length){
+    d.c.forEach((c,i)=>{
+      const o=el("div","opt",c);
+      o.setAttribute("role","button");
+      o.tabIndex=0;
+      o.append(el("span","mk",""));
+      opts.push(o);
+      if(!rec){
+        o.onclick=()=>{selIdx=i;picks[key]=i;paint();hint.textContent=""};
+        o.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o.onclick()}};
+      }else{o.classList.add("lock")}
+      card.append(o);
+    });
+    paint();
+    if(rec){
+      const ci=correctIdx(d);
+      if(rec.pick!=null&&opts[rec.pick])opts[rec.pick].querySelector(".mk").textContent="✕";
+      if(opts[ci])opts[ci].querySelector(".mk").textContent="✓";
+    }
+  }else{
+    const wrap=el("div","sa");
+    const inp=el("input");
+    inp.id="sa";
+    inp.type="text";
+    inp.inputMode="text";
+    inp.placeholder="답만 입력 (예: 12, 4/3)";
+    inp.autocomplete="off";
+    if(rec){inp.value=String(rec.pick!=null?rec.pick:"");inp.disabled=true}
+    else{inp.onkeydown=e=>{if(e.key==="Enter")doCheck()}}
+    wrap.append(inp);
+    card.append(wrap);
+  }
+
+  /* 채점 결과 */
+  const hint=el("p","hint","");
+  if(rec){
+    const v=el("div","verdict "+(rec.ok?"ok":"no"));
+    v.append(el("span",null,rec.ok?"⭕ 정답입니다":"❌ 틀렸습니다"));
+    v.append(el("span","t","· 정답 "+d.a+" · "+fmt(rec.ms)));
+    card.append(v);
+  }
+  card.append(hint);
+
+  /* 내비게이션 */
+  const nav=el("div","nav");
+  const prev=el("button","sec","← 이전"),next=el("button","sec","다음 →");
+  const chk=el("button","sec"+(rec?"":" prim"),rec?"채점 완료":"정답 확인");
+  prev.disabled=list.indexOf(qi)===0;
+  next.disabled=list.indexOf(qi)===list.length-1;
+  if(rec)chk.disabled=true;
+  prev.onclick=()=>{qi=list[list.indexOf(qi)-1];show();window.scrollTo({top:0,behavior:"smooth"})};
+  next.onclick=()=>{qi=list[list.indexOf(qi)+1];show();window.scrollTo({top:0,behavior:"smooth"})};
+  chk.onclick=doCheck;
+  nav.append(prev,chk,next);
+  card.append(nav);
+
+  /* 해설 링크 */
+  const links=el("div","lhrow");
+  links.style.marginTop="10px";
+  const sl=el("button","lnk",rec?"해설 접기":"해설 보기");
+  sl.id="solLnk";
+  sl.style.marginLeft="0";
+  sl.onclick=()=>toggleSol();
+  links.append(el("span","lbl","해설"));
+  if(rec){
+    const again=el("button","lnk","다시 풀기");
+    again.onclick=()=>{
+      delete store.rec[key];save();
+      sess[key]={ms:0,run:false,mark:0};
+      delete picks[key];
+      refreshList(qi);
+      show();
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+    links.append(again);
+  }
+  links.append(sl);
+  card.append(links);
+
+  /* 해설 */
+  const sol=el("div","card hide");
+  sol.id="sol";
+  const sbar=el("div","lhrow");
+  sbar.append(el("span","lbl","정답 및 해설"));
+  const cl=el("button","lnk","접기");
+  cl.onclick=()=>toggleSol(false);
+  sbar.append(cl);
+  sol.append(sbar);
+  sol.append(el("div","ans","정답: "+d.a),el("div","warn","🎙 "+OP[lv]),el("div","warn","🔍 문제 읽는 법: "+d.r));
+  d.s.forEach((s,i)=>{
+    const st=el("div","step");
+    st.append(el("b",null,(i+1)+". "+s[0]),el("span",null,(i===d.s.length-1&&i>0?"마지막! ":CN[i]||"")+s[1]));
+    sol.append(st);
+  });
+  sol.append(el("div","warn","⚠️ 여기서 다들 틀려요: "+d.tr),
+             el("div","warn","📌 칠판 한 줄 정리: "+d.sm),
+             el("div","warn","⏱ "+TIP[lv]+" 이 유형, 수능에서 계속 나옵니다. 오늘 확실히 잡고 가세요!"));
+
+  out.replaceChildren(card,sol);
+  if(rec&&reveal)toggleSol(true,true);
+  reveal=false;
+}
+
+function toggleSol(force,silent){
+  const s=document.getElementById("sol");
+  if(!s)return;
+  const open=force!=null?force:s.classList.contains("hide");
+  s.classList.toggle("hide",!open);
+  const l=document.getElementById("solLnk");
+  if(l)l.textContent=open?"해설 접기":"해설 보기";
+  if(open&&!silent){setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"nearest"}),60)}
+}
+
+function doCheck(){
+  const d=B[lv][qi],key=lv+"-"+qi;
+  if(store.rec[key])return;
+  let ok=false,pick=null;
+  if(d.c.length){
+    const inp=picks[key];
+    if(inp==null){
+      const h=document.querySelector("#out .hint");
+      if(h)h.textContent="답을 먼저 선택해 주세요.";
+      return;
+    }
+    pick=inp;ok=inp===correctIdx(d);
+  }else{
+    const inp=document.getElementById("sa");
+    if(!inp||!inp.value.trim()){if(inp)inp.focus();return}
+    pick=inp.value.trim();
+    ok=sameAns(pick,d.a);
+  }
+  tPause(key);
+  store.rec[key]={ok:ok,ms:Math.round(elapsed(S(key))),at:new Date().toISOString(),pick:pick};
+  save();
+  reveal=true;
+  refreshList(qi);
+  show();
+  setTimeout(()=>{const s=document.getElementById("sol");if(s)s.scrollIntoView({behavior:"smooth",block:"nearest"})},80);
+}
+
+/* ===== 초기화 ===== */
+LV.forEach((n,i)=>{
+  const b=el("button","chip",n);
+  b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{lv=i;qi=0;refreshList();show();window.scrollTo({top:0,behavior:"smooth"})};
+  box.appendChild(b);
+});
+fbtn.onclick=()=>{onlyWrong=!onlyWrong;qi=0;refreshList();show()};
+document.getElementById("clear").onclick=()=>{
+  if(!confirm("이 기기에 저장된 채점 기록과 정답률을 모두 지울까요?\n(문제와 해설은 그대로입니다.)"))return;
+  store={rec:{}};save();
+  Object.keys(sess).forEach(k=>delete sess[k]);
+  Object.keys(picks).forEach(k=>delete picks[k]);
+  qi=0;refreshList();show();
+};
+refreshList();
 show();
 </script>
 </body>
