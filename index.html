@@ -432,6 +432,7 @@ function show(){
     r.style.color=rec.ok?"var(--ok)":"var(--no)";
     trow.append(r);
   }else{
+    if(!S(key).run&&S(key).ms===0&&S(key).mark===0)tPlay(key);
     const pb=el("button","tbtn",S(key).run?"일시정지":"계속");
     const rb=el("button","tbtn","초기화");
     pb.onclick=()=>{
@@ -441,7 +442,6 @@ function show(){
     };
     rb.onclick=()=>{tReset(key);pb.textContent="일시정지";tm.textContent="00:00"};
     trow.append(pb,rb);
-    if(!S(key).run&&S(key).ms===0&&S(key).mark===0)tPlay(key);
   }
   card.append(trow);
 
